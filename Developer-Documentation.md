@@ -1,144 +1,257 @@
-### Read JSON from a file
+# Developer Documentation
+
+This documentation outlines what each method does, what it returns or the exceptions it throws, and changes that have been made across versions.
+
+## Read JSON from a file
 
 <pre>
-<a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a> <a href="./Library/Source/JsonExtensions.cs#L35-L52">JsonExtensions.ReadFromFile</a>( string filePath )
+<a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a> <a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/FileSystem.cs#L13-L31">viral32111.JsonExtensions.JsonExtensions.ReadFromFile</a>( <a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/">string</a> filePath )
 </pre>
 
-Parses the contents of the file at the specified path as JSON and returns a [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject).
+### Description
 
-The following exceptions may be thrown:
- * [`viral32111.JsonExtensions.JsonParseException`](./Library/Source/JsonExtensions.cs#L280-L283) if the JSON within the file is invalid.
- * [`System.IO.FileNotFoundException`](https://docs.microsoft.com/dotnet/api/system.io.filenotfoundexception) if the file at the specified path cannot be found.
-   * *In this case you should create a new JSON file with [`JsonExtensions.CreateNewFile()`](#create-a-new-json-file).*
+Parses the contents of the file at the given path (`filePath`) as a JSON object.
 
-Version history:
- * This method has not changed since `0.1.0`.
+### Returns
 
-### Create a new JSON file
+A [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) representing the parsed JSON from the file.
+
+### Exceptions
+
+* [`viral32111.JsonExtensions.JsonParseException`](https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Exceptions.cs#L5-L11) if the JSON within the file is malformed or otherwise invalid.
+* [`System.IO.FileNotFoundException`](https://docs.microsoft.com/dotnet/api/system.io.filenotfoundexception) if the file at the specified path cannot be found.
+  * In this case, a new JSON file should be created using [`viral32111.JsonExtensions.JsonExtensions.CreateNewFile()`](#create-a-new-json-file).
+
+### History
+
+* Introduced in [`0.1.0`](https://github.com/viral32111/JsonExtensions/tree/0.1.0).
+
+###
+
+## Create a new JSON file
 
 <pre>
-<a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a> <a href="./Library/Source/JsonExtensions.cs#L55-L69">JsonExtensions.CreateNewFile</a>( string filePath, JsonObject? jsonObject )
+<a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a> <a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/FileSystem.cs#L33-L48">viral321111.JsonExtensions.JsonExtensions.CreateNewFile</a>( <a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/">string</a> filePath, <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">JsonObject?</a> jsonObject = <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">null</a> )
 </pre>
 
-Creates (or overwrites) the file at the specified path with the specified [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) (or an empty one if one is not specified), then returns it.
+### Description
 
-The following exceptions may be thrown:
- * No exceptions should be thrown when using this method.
+Creates or overwrites the file at the given path (`filePath`) with the given JSON object (`jsonObject`), or an empty object if not given.
 
-Version history:
- * **`0.1.1`:** Fixed file path not being stored for use in the [`JsonObject.SaveToFile()`](#save-json-to-file) method.
+### Returns
 
-### Save JSON to file
+A [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) representing the JSON that was written to the file.
+
+### Exceptions
+
+None.
+
+### History
+
+* Fixed the file path not being remembered for use with [`JsonObject.SaveToFile()`](#save-json-to-file) in [`0.1.1`](https://github.com/viral32111/JsonExtensions/tree/0.1.1).
+* Introduced in [`0.1.0`](https://github.com/viral32111/JsonExtensions/tree/0.1.0).
+
+###
+
+## Save JSON to file
 
 <pre>
-void <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="./Library/Source/JsonExtensions.cs#L72-L83">SaveToFile</a>( string? filePath )
+void <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/FileSystem.cs#L51-L63">SaveToFile</a>( <a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/">string?</a> filePath = <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">null</a> )
 </pre>
 
-Saves this [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) to the file at the specified path. Defaults to the path used to read or create the file if no path is specified.
+### Description
 
-The following exceptions may be thrown:
- * No exceptions should be thrown when using this method.
+Saves this JSON object to the file at the given path (`filePath`).
 
-Version history:
- * This method has not changed since `0.1.0`.
+Defaults to the path used when reading or creating the file if no path is given.
 
-### Set nested property
+### Returns
+
+Nothing.
+
+### Exceptions
+
+None.
+
+### History
+
+* Introduced in [`0.1.0`](https://github.com/viral32111/JsonExtensions/tree/0.1.0).
+
+###
+
+## Set nested JSON property
 
 <pre>
-void <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="./Library/Source/JsonExtensions.cs#L86-L120">NestedSet</a>( string propertyPath, JsonNode? newValue )
+void <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/NestedExtensions.cs#L13-L38">NestedSet</a>( <a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/">string</a> propertyPath, <a href="https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonnode">JsonNode?</a> newValue, <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/char">char</a> propertyDelimiter = <a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Defaults.cs#L10-L13">viral32111.JsonExtensions.Defaults.NestedPropertyDelimiter</a> )
 </pre>
 
-Sets the specified nested property in this [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) to the specified value. Dots (`.`) are used to separate nested property names.
+### Description
 
-The following exceptions may be thrown:
- * [`viral32111.JsonExtensions.JsonPropertyNullException`](./Library/Source/JsonExtensions.cs#L292-L295) if one of the property names expected to be a [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) is null.
+Sets the nested property in this JSON object at the given path (`propertyPath`), separated by the given delimiter (`propertyDelimiter`), to the given value (`newValue`).
 
-Version history:
- * This method has not changed since `0.1.0`.
+### Returns
 
-### Get nested property
+Nothing.
+
+### Exceptions
+
+* [`viral32111.JsonExtensions.JsonPropertyNullException`](https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Exceptions.cs#L21-L27) if one of the property names expected to be a [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) is <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">null</a>.
+
+### History
+
+* Added `propertyDelimiter` parameter in [`0.3.0`](https://github.com/viral32111/JsonExtensions/tree/0.3.0).
+* Introduced in [`0.1.0`](https://github.com/viral32111/JsonExtensions/tree/0.1.0).
+
+###
+
+## Get nested JSON property
 
 <pre>
-<a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode">System.Text.Json.Nodes.JsonNode?</a> <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="./Library/Source/JsonExtensions.cs#L123-L157">NestedGet</a>( string propertyPath )
+<a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode">System.Text.Json.Nodes.JsonNode?</a> <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/NestedExtensions.cs#L40-L66">NestedGet</a>( <a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/">string</a> propertyPath, <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/char">char</a> propertyDelimiter = <a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Defaults.cs#L10-L13">viral32111.JsonExtensions.Defaults.NestedPropertyDelimiter</a> )
 </pre>
 
-Gets the specified nested property in this [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject), and returns it as a [`JsonNode`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode) (may be null). Dots (`.`) are used to separate nested property names.
+### Description
 
-The following exceptions may be thrown:
- * [`viral32111.JsonExtensions.JsonPropertyNullException`](./Library/Source/JsonExtensions.cs#L292-L295) if one of the property names expected to be a [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) is null.
- * [`viral32111.JsonExtensions.JsonPropertyNotFoundException`](./Library/Source/JsonExtensions.cs#L286-L289) if one of the property names cannot be found.
- * [`viral32111.JsonExtensions.JsonPropertyNotFoundException`](./Library/Source/JsonExtensions.cs#L286-L289) if the nested property could not be found.
+Gets the nested property in this JSON object at the given path (`propertyPath`), separated by the given delimiter (`propertyDelimiter`).
 
-Version history:
- * **`0.1.2`**: [`viral32111.JsonExtensions.JsonPropertyNotFoundException`](./Library/Source/JsonExtensions.cs#L286-L289) is now thrown instead of [`System.Text.Json.JsonException`](https://docs.microsoft.com/dotnet/api/system.text.json.jsonexception) when the nested property cannot be found.
+### Returns
 
-### Get nested property as type
+A [`JsonNode?`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode) representing the value of the property. May be <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">null</a>.
+
+### Exceptions
+
+* [`viral32111.JsonExtensions.JsonPropertyNullException`](https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Exceptions.cs#L21-L27) if one of the nested parent JSON object properties is <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">null</a>.
+* [`viral32111.JsonExtensions.JsonPropertyNotFoundException`](https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Exceptions.cs#L13-L19) if one of the nested JSON object properties does not exist.
+
+### History
+
+* Added `propertyDelimiter` parameter in [`0.3.0`](https://github.com/viral32111/JsonExtensions/tree/0.3.0).
+* Throw [`viral32111.JsonExtensions.JsonPropertyNotFoundException`](https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Exceptions.cs#L13-L19) instead of [`System.Text.Json.JsonException`](https://docs.microsoft.com/dotnet/api/system.text.json.jsonexception) when a nested property does not exist in [`0.1.2`](https://github.com/viral32111/JsonExtensions/tree/0.1.2).
+* Introduced in [`0.1.0`](https://github.com/viral32111/JsonExtensions/tree/0.1.0).
+
+###
+
+## Get nested JSON property as type
 
 <pre>
-<a href="https://docs.microsoft.com/dotnet/api/system.type">System.Type</a> <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="./Library/Source/JsonExtensions.cs#L160-L177">NestedGet</a><<a href="https://docs.microsoft.com/dotnet/api/system.type">System.Type</a>>( string propertyPath )
+<a href="https://docs.microsoft.com/dotnet/api/system.type">System.Type</a> <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/NestedExtensions.cs#L68-L87">NestedGet</a><<a href="https://docs.microsoft.com/dotnet/api/system.type">T</a>>( <a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/">string</a> propertyPath, <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/char">char</a> propertyDelimiter = <a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Defaults.cs#L10-L13">viral32111.JsonExtensions.Defaults.NestedPropertyDelimiter</a> )
 </pre>
 
-Gets the specified nested property in this [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) as the specified data type. See [`JsonObject.NestedGet()`](#get-nested-property) for more information.
+### Description
 
-The following exceptions may be thrown:
- * [`viral32111.JsonExtensions.JsonPropertyNullException`](./Library/Source/JsonExtensions.cs#L292-L295) if the nested property is null.
- * See [`JsonObject.NestedGet()`](#get-nested-property) for more exceptions that may be thrown.
+Gets the nested property in this JSON object at the given path (`propertyPath`), separated by the given delimiter (`propertyDelimiter`), as the given data type (`T`).
 
-Version history:
- * This method has not changed since `0.1.0`.
+Best sticking to primitive data types, [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) and [`JsonArray`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonarray).
 
-### Get array as type
+### Returns
+
+The value of the property as the given data type (`T`).
+
+### Exceptions
+
+* [`viral32111.JsonExtensions.JsonPropertyNullException`](https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Exceptions.cs#L21-L27) if the value of the property cannot be casted because it is <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">null</a>.
+
+See [`viral32111.JsonExtensions.JsonObject.NestedGet()`](#get-nested-json-property) for more exceptions that may be thrown.
+
+### History
+
+* Added `propertyDelimiter` parameter in [`0.3.0`](https://github.com/viral32111/JsonExtensions/tree/0.3.0).
+* Introduced in [`0.1.0`](https://github.com/viral32111/JsonExtensions/tree/0.1.0).
+
+###
+
+## Has nested JSON property
 
 <pre>
-<a href="https://docs.microsoft.com/dotnet/api/system.type">System.Type</a>[] <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode">System.Text.Json.Nodes.JsonNode</a>.<a href="./Library/Source/JsonExtensions.cs#L180-L201">AsArray</a><<a href="https://docs.microsoft.com/dotnet/api/system.type">System.Type</a>>()
+<a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool">bool</a> <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/NestedExtensions.cs#L89-L112">NestedHas</a>( <a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/">string</a> propertyPath, <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/char">char</a> propertyDelimiter = <a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Defaults.cs#L10-L13">viral32111.JsonExtensions.Defaults.NestedPropertyDelimiter</a> )
 </pre>
 
-Converts this [`JsonNode`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode) to a [`JsonArray`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonarray) then to an array of the specified data type.
+### Description
 
-The following exceptions may be thrown:
- * [`viral32111.JsonExtensions.JsonPropertyNullException`](./Library/Source/JsonExtensions.cs#L292-L295) if a value in the array is null.
+Checks if a nested property exists in this JSON object at the given path (`propertyPath`), separated by the given delimiter (`propertyDelimiter`).
 
-Version history:
- * This method has not changed since `0.1.0`.
+A <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">null</a> property value counts as the property existing.
 
-### Clone node
+### Returns
+
+True or False representing if the property exists.
+
+### Exceptions
+
+* [`viral32111.JsonExtensions.JsonPropertyNullException`](./Library/Source/JsonExtensions.cs#L292-L295) if one of the property names expected to be a [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) is <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">null</a>.
+
+### History
+
+* Added `propertyDelimiter` parameter in [`0.3.0`](https://github.com/viral32111/JsonExtensions/tree/0.3.0).
+* Introduced in [`0.2.0`](https://github.com/viral32111/JsonExtensions/tree/0.2.0).
+
+###
+
+## List nested JSON properties
 
 <pre>
-<a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode">JsonNode</a>? <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode">System.Text.Json.Nodes.JsonNode</a>?.<a href="./Library/Source/JsonExtensions.cs#L202-L204">Clone</a>()
+<a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/">string</a>[] <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/NestedExtensions.cs#L114-L140">NestedList</a>( <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/char">char</a> propertyDelimiter = <a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Defaults.cs#L10-L13">viral32111.JsonExtensions.Defaults.NestedPropertyDelimiter</a> )
 </pre>
 
-Creates a copy of this [`JsonNode`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode), or returns `null` if it is `null`.
+### Description
 
-The following exceptions may be thrown:
- * No exceptions should be thrown when using this method.
+Creates a list of paths to all nested properties in this JSON object, with nested objects separated by the given delimiter (`propertyDelimiter`).
 
-Version history:
- * This method was added in `0.2.0`.
- 
-### Has nested property
+<a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">Null</a> property values are included.
+
+### Returns
+
+A list of paths to all nested JSON object properties.
+
+### Exceptions
+
+None.
+
+### History
+
+* Added `propertyDelimiter` parameter in [`0.3.0`](https://github.com/viral32111/JsonExtensions/tree/0.3.0).
+* Introduced in [`0.2.0`](https://github.com/viral32111/JsonExtensions/tree/0.2.0).
+
+###
+
+## Get as typed array
 
 <pre>
-bool <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="./Library/Source/JsonExtensions.cs#L207-L238">NestedHas</a>( string propertyPath )
+<a href="https://docs.microsoft.com/dotnet/api/system.type">System.Type</a>[] <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode">System.Text.Json.Nodes.JsonNode</a>.<a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/ConversionExtensions.cs#L12-L31">AsArray</a><<a href="https://docs.microsoft.com/dotnet/api/system.type">T</a>>()
 </pre>
 
-Checks if a nested property exists in this [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject). A null property value counts as the property existing.
+Converts this JSON node, which must be a JSON array, to a fixed-length typed array of the given data type (`T`).
 
-The following exceptions may be thrown:
- * [`viral32111.JsonExtensions.JsonPropertyNullException`](./Library/Source/JsonExtensions.cs#L292-L295) if one of the property names expected to be a [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject) is null.
+### Returns
 
-Version history:
- * This method was added in `0.2.0`.
- 
-### List nested property
+A typed array of the given data type (`T`) containing the elements within this JSON array.
+
+### Exceptions
+
+* [`viral32111.JsonExtensions.JsonPropertyNullException`](https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/Exceptions.cs#L21-L27) if a value in the JSON array is <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">null</a>.
+
+### History
+
+* Introduced in [`0.1.0`](https://github.com/viral32111/JsonExtensions/tree/0.1.0).
+
+###
+
+## Clone JSON node
 
 <pre>
-string[] <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject">System.Text.Json.Nodes.JsonObject</a>.<a href="./Library/Source/JsonExtensions.cs#L241-L275">NestedList</a>()
+<a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode">System.Text.Json.Nodes.JsonNode</a>? <a href="https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonnode">System.Text.Json.Nodes.JsonNode</a>?.<a href="https://github.com/viral32111/JsonExtensions/blob/8814cd590eb3c37e4a635493dac8f17cf26d576e/JsonExtensions/Source/ConversionExtensions.cs#L33-L36">Clone</a>()
 </pre>
 
-Creates a list of paths to all nested properties in this [`JsonObject`](https://docs.microsoft.com/dotnet/api/system.text.json.nodes.jsonobject), null property values are included.
+Creates a copy of this JSON node.
 
-The following exceptions may be thrown:
- * No exceptions should be thrown when using this method.
+### Returns
 
-Version history:
- * This method was added in `0.2.0`.
+A copy of this JSON node, or <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">null</a> if this JSON node is <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null">null</a>.
+
+### Exceptions
+
+None.
+
+### History
+
+* Introduced in [`0.2.0`](https://github.com/viral32111/JsonExtensions/tree/0.2.0).
