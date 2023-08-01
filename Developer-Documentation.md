@@ -1,5 +1,3 @@
-# Developer Documentation
-
 This documentation outlines what each method does, what it returns or the exceptions it throws, and changes that have been made across versions.
 
 ## Read JSON from a file
